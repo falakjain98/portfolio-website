@@ -13,7 +13,8 @@ title: Blog
 
 <ul class="taxonomy__index">
   {% assign blogInYear = site.blog | where_exp: "item", "item.hidden != true" |
-  group_by_exp: 'post', 'post.date | date: "%Y"' %} {% for year in blogInYear %}
+  group_by_exp: 'post', 'post.date | date: "%Y"' %} {% for year in blogInYear
+  reversed %}
   <li>
     <a href="#{{ year.name }}">
       <strong>{{ year.name }}</strong>
@@ -25,11 +26,12 @@ title: Blog
 
 {% assign entries_layout = page.entries_layout | default: 'list' %} {% assign
 blogByYear = site.blog | where_exp: "item", "item.hidden != true" |
-group_by_exp: 'post', 'post.date | date: "%Y"' %} {% for year in blogByYear %}
+group_by_exp: 'post', 'post.date | date: "%Y"' %} {% for year in blogByYear
+reversed %}
 <section id="{{ year.name }}" class="taxonomy__section">
   <h2 class="archive__subtitle">{{ year.name }}</h2>
   <div class="entries-{{ entries_layout }}">
-    {% for post in year.items %} {% include archive-single.html
+    {% for post in year.items reversed %} {% include archive-single.html
     type=entries_layout %} {% endfor %}
   </div>
   <a href="#page-title" class="back-to-top"
